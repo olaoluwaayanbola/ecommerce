@@ -1,7 +1,6 @@
 import React from "react";
 import Category from "../CategoriesItem/Category";
 import styled from "styled-components";
-import { ImageSrc } from "../CategoriesItem/imageSrc";
 
 const Categories = () => {
   const style = {
@@ -18,9 +17,9 @@ const Categories = () => {
   `;
   return (
     <Container style={style}>
-      {ImageSrc.map((src) => {
-        return <Category img={src} />
-      })}
+      <Category />
+      <Category />
+      <Category />
     </Container>
   );
 };

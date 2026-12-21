@@ -1,73 +1,18 @@
+import React from "react";
 import "./Login.scss";
-import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../../firebase";
-import { useNavigate } from "react-router-dom";
-import { useContext } from "react";
-import { contextAuth } from "../../Context/AuthContext";
-import { Link } from "react-router-dom";
 const Login = () => {
-  const Navigate = useNavigate()
-  const { dispatch } = useContext(contextAuth)
-  const [info, setInfo] = useState({
-    username: "",
-    email: null,
-  });
-  const [wrong, setWrong] = useState();
-  const handleForm = (event) => {
-    const value = event.target.value;
-
-    setInfo({
-      ...info,
-      [event.target.name]: value,
-    });
-
-  };
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    signInWithEmailAndPassword(auth, info.email, info.username)
-      .then((userCredential) => {
-        // Signed in
-        const user = userCredential.user;
-        dispatch({ type: "LOGIN", payload: user })
-        Navigate("/")
-        // ...
-      })
-      .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        // ..
-      });
-  };
   return (
-    <div className="Login-Container" >
+    <div className="Login-Container">
       <div className="Wapper">
         <div className="title">
           <h3>SIGN-IN</h3>
         </div>
-        <form action="" className="Form" onClick={handleSubmit}>
-          <input
-            type="text"
-            placeholder="username"
-            name="username"
-            onChange={handleForm}
-          />
-          <input
-            type="email"
-            placeholder="email"
-            name="email"
-            onChange={handleForm}
-          />
-          {wrong && <p style={{ color: "red" }}>Fill in the inputs</p>}
-          <a href="" id="fpassword">FORGOT PASSWORD?</a>
-          <Link to="/Signin">
-            CREATE A NEW ACCOUNT
-          </Link>
-          <div className="button" onClick={() => {
-            if (info.email == null) {
-              setWrong(true);
-            }
-          }}>
+        <form action="" className="Form">
+          <input type="text" placeholder="username" />
+          <input type="password" placeholder="password" />
+          <a href="">DO NOT YOU REMEMBER THE PASSWORD?</a>
+          <a href="">CREATE A NEW ACCOUNT</a>
+          <div className="button">
             <button>SIGIN</button>
           </div>
         </form>
